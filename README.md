@@ -13,10 +13,10 @@ A machine learning project developed for the Rajiv Intra-Bhawan Hackathon 2026 t
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                                                                 │
-│  Two Data Modalities  →  Feature Fusion  →  Property Predictions │
-│  Tabular + Imagery        Multimodal Model    Market Valuations  │
+│  Two Data Modalities  →  Feature Fusion  →  Property Predictions│
+│  Tabular + Imagery        Multimodal Model    Market Valuations │
 │                                                                 │
-│              R² Score: 0.884 | Performance: Competitive           │
+│              R² Score: 0.884 | Performance: Competitive         │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -179,24 +179,6 @@ multimodal-property-valuation/
 └── README.md                    # This file
 ```
 
-## Quick Start
-
-```mermaid
-graph LR
-    A["Clone"] --> B["Install"]
-    B --> C["Configure"]
-    C --> D["Fetch Images"]
-    D --> E["Train Model"]
-    E --> F["Predict"]
-    
-    style A fill:#bbdefb
-    style B fill:#c8e6c9
-    style C fill:#ffe0b2
-    style D fill:#f8bbd0
-    style E fill:#e1bee7
-    style F fill:#c5cae9
-```
-
 ## Installation
 
 ### Prerequisites
@@ -222,30 +204,7 @@ pip install -r requirements.txt
 MAPBOX_TOKEN=your_token_here
 ```
 
-## Usage Workflow
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant Script as data_fetcher.py
-    participant API as Mapbox API
-    participant Disk as Local Storage
-    participant Notebook as Jupyter Notebook
-    participant Model as Neural Network
-    
-    User->>Script: Run with CSV file
-    Script->>API: Request satellite images
-    API->>Disk: Save images
-    Script->>Disk: Track usage
-    
-    Notebook->>Disk: Load images & data
-    Notebook->>Notebook: Preprocess & engineer
-    Notebook->>Disk: Save processed data
-    
-    Notebook->>Model: Train multimodal model
-    Model->>Disk: Save checkpoints
-    Notebook->>User: Generate predictions
-```
+## Usage
 
 ### Step 1: Fetch Satellite Images
 
@@ -306,32 +265,6 @@ The multimodal model was evaluated against a tabular-only baseline:
 | XGBoost (Tabular Only) | 0.898 | Baseline | Structured features only |
 | Multimodal Network | 0.884 | Competitive | Tabular + Visual context |
 
-```mermaid
-graph LR
-    A["XGBoost<br/>Tabular Only"] -->|R²: 0.898| B["Baseline<br/>Performance"]
-    C["Multimodal<br/>Network"] -->|R²: 0.884| D["Enhanced<br/>with Vision"]
-    
-    style B fill:#ffebee
-    style D fill:#e8f5e9
-```
-
-### Visual Feature Importance
-
-```mermaid
-graph TD
-    A["Satellite Imagery Analysis"]
-    
-    A --> B["Green Space<br/>+12% Value Impact"]
-    A --> C["Building Density<br/>-8% Value Impact"]
-    A --> D["Road Network<br/>+7% Value Impact"]
-    A --> E["Water Proximity<br/>+15% Value Impact"]
-    
-    style B fill:#c8e6c9
-    style C fill:#ffccbc
-    style D fill:#bbdefb
-    style E fill:#b3e5fc
-```
-
 ### Key Insights
 
 Visual features extracted from satellite imagery reveal:
@@ -359,49 +292,6 @@ Visual features extracted from satellite imagery reveal:
    - Visual explainability results
 
 ## Technical Stack
-
-```mermaid
-graph TB
-    subgraph DataProcessing["Data Processing"]
-        A["Pandas"]
-        B["NumPy"]
-        C["GeoPandas"]
-    end
-    
-    subgraph DeepLearning["Deep Learning"]
-        D["PyTorch"]
-        E["TorchVision"]
-        F["ResNet50"]
-    end
-    
-    subgraph ImageProc["Image Processing"]
-        G["OpenCV"]
-        H["PIL"]
-    end
-    
-    subgraph ML["Machine Learning"]
-        I["scikit-learn"]
-        J["XGBoost"]
-    end
-    
-    subgraph External["External Services"]
-        K["Mapbox API"]
-    end
-    
-    subgraph Visualization["Visualization"]
-        L["Matplotlib"]
-        M["Seaborn"]
-    end
-    
-    style DataProcessing fill:#e1f5ff
-    style DeepLearning fill:#f3e5f5
-    style ImageProc fill:#fff3e0
-    style ML fill:#e8f5e9
-    style External fill:#fce4ec
-    style Visualization fill:#f1f8e9
-```
-
-### Technology Details
 
 | Category | Tools | Purpose |
 |----------|-------|---------|
