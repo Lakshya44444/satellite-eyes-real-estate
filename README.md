@@ -1,340 +1,73 @@
-# Rajiv Intra-Bhawan Hackathon 2026: Multimodal Real Estate Valuation
+# Satellite Eyes: House Prices from Tables and Satellite Images
 
-A machine learning project developed for the Rajiv Intra-Bhawan Hackathon 2026 that predicts property market values by combining tabular housing data with satellite imagery to capture neighborhood characteristics.
+A PyTorch model that predicts house prices by combining property data (size, grade, location) with a satellite image of each house. It is compared with tabular models on the same validation set.
 
-**Submitted by**: Lakshya Gupta  
-**Enrollment Number**: 24410015  
-**Project Type**: Data Science & Machine Learning
-
----
-
-### Project Highlights
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                                                                 │
-│  Two Data Modalities  →  Feature Fusion  →  Property Predictions│
-│  Tabular + Imagery        Multimodal Model    Market Valuations │
-│                                                                 │
-│              R² Score: 0.884 | Performance: Competitive         │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-**Key Features:**
-- Multimodal Deep Learning Architecture
-- Satellite Imagery Integration via Mapbox API
-- Two-Stage Training Pipeline
-- 10,000+ Training Samples
-- Grad-CAM Visual Explainability
-- Production-Ready Model Pipeline
-
----
-
-## Overview
-
-This project develops a multimodal regression model that integrates two complementary data sources:
-
-- **Tabular Data**: Property attributes (bedrooms, bathrooms, square footage, location)
-- **Satellite Imagery**: Visual neighborhood context (green space, density, accessibility)
-
-The fusion of structured data and visual features enables more accurate property valuation by capturing both measurable characteristics and environmental context.
-
-### Project Pipeline
-
-```mermaid
-graph LR
-    A["Tabular Data<br/>(CSV)"] --> B["Preprocessing<br/>& Scaling"]
-    C["Satellite Images<br/>(Mapbox API)"] --> D["Image Processing<br/>& CNN Extraction"]
-    
-    B --> E["Feature Fusion<br/>Concatenation"]
-    D --> E
-    
-    E --> F["Multimodal<br/>Neural Network"]
-    F --> G["Property<br/>Price Prediction"]
-    
-    style A fill:#e1f5ff
-    style C fill:#fff3e0
-    style F fill:#f3e5f5
-    style G fill:#e8f5e9
-```
-
-### Model Architecture
-
-```mermaid
-graph TD
-    subgraph Input["Input Layer"]
-        A["Satellite Image<br/>600x600x3"]
-        B["Tabular Features<br/>21 dimensions"]
-    end
-    
-    subgraph CNN["CNN Branch"]
-        A --> C["ResNet50<br/>Backbone"]
-        C --> D["Feature Extraction<br/>2048-dim"]
-        D --> E["Dense Layer<br/>512-dim"]
-    end
-    
-    subgraph Tabular["Tabular Branch"]
-        B --> F["Normalization<br/>& Scaling"]
-        F --> G["Dense Layer<br/>128-dim"]
-    end
-    
-    subgraph Fusion["Feature Fusion"]
-        E --> H["Concatenate<br/>640-dim"]
-        G --> H
-        H --> I["Dense Layers<br/>256 → 64"]
-    end
-    
-    subgraph Output["Output"]
-        I --> J["Price Prediction<br/>Regression"]
-    end
-    
-    style A fill:#fff3e0
-    style B fill:#e1f5ff
-    style J fill:#e8f5e9
-    style C fill:#f3e5f5
-    style H fill:#fce4ec
-```
-
-### Data Flow Pipeline
-
-```mermaid
-graph LR
-    subgraph Collection["Data Collection"]
-        A["Training CSV<br/>10,000 properties"] 
-        B["Test CSV<br/>2,000 properties"]
-    end
-    
-    subgraph ImageFetch["Image Acquisition"]
-        C["Mapbox API<br/>18x Zoom"]
-        D["600x600<br/>Satellite Images"]
-    end
-    
-    subgraph Processing["Preprocessing"]
-        E["Data Cleaning<br/>Missing Values"]
-        F["Feature Engineering<br/>21 Features"]
-        G["Image Resizing<br/>Normalization"]
-    end
-    
-    subgraph Training["Model Training"]
-        H["Stage 1: Frozen<br/>Backbone"]
-        I["Stage 2: Fine-tune<br/>All Layers"]
-    end
-    
-    subgraph Output["Prediction"]
-        J["Final Model<br/>Inference"]
-        K["24410015_final.csv<br/>Predictions"]
-    end
-    
-    A --> C
-    B --> C
-    C --> D
-    D --> G
-    A --> E
-    E --> F
-    G --> F
-    F --> H
-    H --> I
-    I --> J
-    J --> K
-    
-    style K fill:#e8f5e9
-    style C fill:#fff3e0
-```
-
-## Repository Structure
-
-```
-multimodal-property-valuation/
-│
-├── notebook/
-│   ├── processed_data/
-│   │   ├── best_ensemble_model.pkl          # Trained ensemble model
-│   │   ├── features_final_21.pkl            # Engineered features
-│   │   ├── scaler.pkl                       # Feature scaler
-│   │   ├── scaler_features.pkl              # Scaler for features
-│   │   ├── scaler_final_21.pkl              # Final scaler checkpoint
-│   │   ├── scaler_fixed.pkl                 # Fixed scaler
-│   │   ├── scale_cols.pkl                   # Column scaling info
-│   │   ├── train_final.csv                  # Preprocessed training data
-│   │   ├── val_final.csv                    # Preprocessed validation data
-│   │   ├── test_final.csv                   # Preprocessed test data
-│   │   └── test_final_cleaned.csv           # Cleaned test data
-│   ├── preprocessing.ipynb                  # Data cleaning and feature engineering
-│   ├── model_training.ipynb                 # Multimodal model training pipeline
-│   ├── 24410015_final.csv                   # Final predictions (id, predicted_price)
-│   ├── best_multimodal_model.pth            # Trained CNN model checkpoint
-│   └── best_multimodal_model_finetuned.pth  # Fine-tuned model
-│
-├── data_fetcher.py              # Mapbox API integration for satellite image fetching
-├── main.py                       # CLI entry point for data fetching
-├── Rajiv_bhawan_24410015.pdf    # Project report and documentation
-├── requirements.txt             # Python dependencies
-├── pyproject.toml               # Project configuration
-├── uv.lock                      # Dependency lock file
-├── mapbox_usage_log.json        # API usage tracking
-├── .env                         # Environment variables (MAPBOX_TOKEN)
-├── .gitignore                   # Git ignore rules
-├── .python-version              # Python version specification
-└── README.md                    # This file
-```
-
-## Installation
-
-### Prerequisites
-
-- Python 3.8 or higher
-- Mapbox API key (free tier available at https://mapbox.com)
-
-### Setup
-
-1. Clone the repository:
-```bash
-git clone <your-github-repository-url>
-cd multimodal-property-valuation
-```
-
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-3. Create a `.env` file in the project root with your Mapbox API key:
-```
-MAPBOX_TOKEN=your_token_here
-```
-
-## Usage
-
-### Step 1: Fetch Satellite Images
-
-Download satellite imagery for training data:
-```bash
-python main.py path/to/training_data.csv
-```
-
-Or directly:
-```bash
-python data_fetcher.py path/to/training_data.csv
-```
-
-**Features:**
-- Automatic API usage tracking (Mapbox Free Tier: 50,000 requests/month)
-- Rate limiting with 2,000 request safety buffer
-- Resume capability for interrupted downloads
-- Skip already downloaded images
-
-### Step 2: Data Preprocessing
-
-Open and run the preprocessing notebook:
-```
-notebook/preprocessing.ipynb
-```
-
-**Handles:**
-- Data cleaning and validation
-- Feature engineering from tabular data
-- Data scaling and normalization
-- Train/validation/test split
-
-Outputs are saved to `notebook/processed_data/`
-
-### Step 3: Model Training
-
-Open and run the model training notebook:
-```
-notebook/model_training.ipynb
-```
-
-**Includes:**
-- Multimodal neural network architecture combining CNN and tabular features
-- Two-stage training: backbone freezing followed by fine-tuning
-- Model evaluation and performance metrics
-- Grad-CAM visualization for explainability
-
-**Pretrained models included:**
-- `best_multimodal_model.pth` - Initial training checkpoint
-- `best_multimodal_model_finetuned.pth` - Fine-tuned final model
+**Task:** regression on 16,181 houses in the Seattle area, one 600x600 Mapbox image per house
 
 ## Results
 
-The multimodal model was evaluated against a tabular-only baseline:
+All scores are R² on log price, on the same held-out 20% split (3,237 houses).
 
-| Model | R² Score | Performance | Key Feature |
-|-------|----------|-------------|-------------|
-| XGBoost (Tabular Only) | 0.898 | Baseline | Structured features only |
-| Multimodal Network | 0.884 | Competitive | Tabular + Visual context |
+| Model | Input | R² |
+|---|---|---|
+| Voting ensemble (XGBoost, LightGBM, Random Forest) | 26 tabular features | **0.902** |
+| ResNet18 + MLP fusion, last block fine-tuned | 21 tabular features + image | 0.885 |
+| ResNet18 + MLP fusion, frozen backbone | 21 tabular features + image | 0.884 |
 
-### Key Insights
+The ensemble has an RMSE of 0.168 (log price) and a mean absolute error of $64,686.
 
-Visual features extracted from satellite imagery reveal:
-- Green space proximity correlates with **higher property values**
-- Dense urban concrete areas show **lower valuations**
-- Road accessibility and open areas **increase property valuation**
-- Neighborhood composition **significantly influences prices**
-- Water proximity provides the **strongest visual indicator**
+**What this shows:** the image branch did not beat the tabular ensemble. Location and size features already carry most of the signal, so the satellite image added little on this dataset.
 
-## Project Deliverables
+The best epoch was chosen on this validation split, so the fusion scores are slightly optimistic.
 
-1. **Prediction File**: `notebook/24410015_final.csv`
-   - Format: id, predicted_price
-   - Test set predictions from the trained model
+## How it works
 
-2. **Code Pipeline**:
-   - `data_fetcher.py` - Production-ready image fetching with API management
-   - `preprocessing.ipynb` - Reproducible data preparation
-   - `model_training.ipynb` - Complete training workflow
+```mermaid
+graph LR
+    A["Satellite image<br/>resized to 224x224"] --> B["ResNet18<br/>512-d"]
+    C["21 tabular features"] --> D["MLP<br/>64-d"]
+    B --> E["Concatenate<br/>576-d"]
+    D --> E
+    E --> F["MLP 256, 64, 1"]
+    F --> G["Log price"]
+```
 
-3. **Documentation**: `Rajiv_bhawan_24410015.pdf`
-   - Architecture diagrams
-   - Exploratory data analysis
-   - Model performance analysis
-   - Visual explainability results
+1. **Images:** `data_fetcher.py` downloads one zoom-18 image per house. It can resume, and it stops before the Mapbox free limit.
+2. **Features:** log sizes, distance to the high-price centre, size compared with neighbours, sale month, and average price by zip code and by location cluster. Price averages are computed on the training split only, to avoid leakage.
+3. **Training:** first with the ResNet18 backbone frozen, then with its last block unfrozen at a lower learning rate.
+4. **Explanation:** Grad-CAM for the image branch, SHAP for an XGBoost model on the tabular features.
 
-## Technical Stack
+The submitted test predictions are a 50/50 average of the ensemble and the fusion model, in log price. This blend was not scored on the validation set.
 
-| Category | Tools | Purpose |
-|----------|-------|---------|
-| **Data** | pandas, NumPy, GeoPandas | Data manipulation & analysis |
-| **Deep Learning** | PyTorch, TorchVision, ResNet50 | Neural network training |
-| **Images** | OpenCV, PIL | Image processing & augmentation |
-| **ML** | scikit-learn, XGBoost | Feature scaling, ensemble methods |
-| **APIs** | Mapbox Static Images | Satellite image acquisition |
-| **Visualization** | Matplotlib, Seaborn | Data exploration & results |
+## Run it
 
-## Environment Variables
+```bash
+git clone https://github.com/Lakshya44444/satellite-eyes-real-estate
+cd satellite-eyes-real-estate
+pip install -r requirements.txt lightgbm shap
+echo "MAPBOX_TOKEN=your_token_here" > .env
+python main.py path/to/train.csv
+```
 
-Required in `.env` file:
-- `MAPBOX_TOKEN`: Your Mapbox API key for satellite image downloads
+Then run `notebook/preprocessing.ipynb`, followed by `notebook/model_training.ipynb`. The notebooks use local Windows paths, so change `DATA_PATH` and `IMAGE_DIR` first. The raw CSV and the images are not in the repository.
 
-## Configuration
+## Files
 
-Image fetching parameters can be adjusted in `data_fetcher.py`:
-- `ZOOM`: Zoom level (default: 18)
-- `WIDTH` / `HEIGHT`: Image dimensions (default: 600x600)
-- `MAX_ALLOWED_REQUESTS`: Monthly API limit safety threshold
+| Path | Content |
+|---|---|
+| `data_fetcher.py`, `main.py` | Mapbox image download |
+| `notebook/preprocessing.ipynb` | Cleaning, exploration, feature engineering |
+| `notebook/model_training.ipynb` | Tabular models, fusion model, SHAP, Grad-CAM |
+| `notebook/processed_data/` | Processed splits, scalers, saved ensemble |
+| `notebook/*.pth` | Trained fusion models |
+| `notebook/24410015_final.csv` | Test predictions (5,404 houses) |
+| `Rajiv_bhawan_24410015.pdf` | Project report |
 
-## Notes
+## Next steps
 
-- Mapbox free tier provides 50,000 static image requests per month
-- Project includes a safety buffer to prevent exceeding API limits
-- Usage is tracked in `mapbox_usage_log.json`
-- All trained models are included; retraining is optional
+- Score the blended model on a separate test split
+- Test the image branch without zip code and price-average features, to measure what the images add
 
-## Project Information
+## Author
 
-**Hackathon**: Rajiv Intra-Bhawan Hackathon 2026  
-**Project Name**: Multimodal Real Estate Valuation  
-**Submitted by**: Lakshya Gupta  
-**Enrollment Number**: 24410015  
-**Objective**: Develop a multimodal regression pipeline that combines tabular housing data with satellite imagery for accurate property valuation.
-
-## License
-
-This project was developed for the Rajiv Intra-Bhawan Hackathon 2026 and is intended for educational and research purposes.
-
-## References
-
-- Dataset: Kaggle House Sales Prediction
-- Mapbox Static Images API: https://docs.mapbox.com/api/maps/static-images/
-- PyTorch: https://pytorch.org/
+Lakshya Gupta, IIT Roorkee
